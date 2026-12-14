@@ -1,0 +1,6 @@
+{
+  "name": "Blender — Domina el Entorno 3D",
+  "description": "Plataforma educativa interactiva en tres fases sobre el Viewport 3D de Blender, herramientas en Modo Objeto y Edición, modificadores Generate y evaluación con reporte PDF.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

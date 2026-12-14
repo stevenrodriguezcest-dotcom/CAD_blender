@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01. Anticipación · Blender — Domina el Entorno 3D</title>
+    <meta name="description" content="Fase de Anticipación: introducción a Blender, exploración del Viewport 3D, esquema interactivo del entorno y actividades de conocimientos previos." />
+    <link rel="stylesheet" href="CSS/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+    <div class="viewport-backdrop-grid" aria-hidden="true"></div>
+
+    <!-- Barra de progreso de lectura -->
+    <div class="read-progress-track" aria-hidden="true">
+      <div class="read-progress-bar" id="read-progress-bar"></div>
+    </div>
+
+    <!-- Navegación superior (3 zonas) -->
+    <header class="site-header">
+      <div class="container site-header-inner">
+        <a href="anticipacion.html" class="brand-wordmark" data-nav-page>
+          Blender <span>3D</span>
+        </a>
+
+        <nav class="phase-nav" aria-label="Fases de aprendizaje">
+          <a href="anticipacion.html" class="phase-link" aria-current="page" data-nav-page>01. Anticipación</a>
+          <a href="construccion.html" class="phase-link" data-nav-page>02. Construcción</a>
+          <a href="consolidacion.html" class="phase-link" data-nav-page>03. Consolidación</a>
+        </nav>
+
+        <a href="construccion.html" class="header-cta" data-nav-page>Ir a Construcción</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- PORTADA HERO -->
+      <section class="section section--hero">
+        <div class="container">
+          <div class="hero-split">
+            <div class="hero-copy">
+              <div class="meta-line">
+                <span>Fase 01 de 03</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span>Anticipación e introducción</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span>Referencia Blender 4.2 LTS</span>
+              </div>
+
+              <h1>BLENDER — DOMINA EL ENTORNO 3D</h1>
+
+              <p class="section-lead" style="margin-top:0;">
+                Herramientas del Viewport, modos de edición y modificadores Generate.
+                Explora cómo un software libre estándar de la industria convierte vértices, aristas y caras en modelos complejos no destructivos.
+              </p>
+
+              <div class="hero-actions">
+                <a href="#viewport-interactivo" class="btn btn-primary">Explorar objeto 3D</a>
+                <a href="construccion.html" class="btn btn-secondary" data-nav-page>Comenzar Fase de Construcción</a>
+              </div>
+            </div>
+
+            <div class="hero-visual-panel">
+              <div class="hero-render-wrap">
+                <img
+                  src="ASSETS/images/hero-viewport.jpg"
+                  alt="Modelo 3D mecánico dentro de un Viewport oscuro de Blender con malla wireframe naranja y sombreado metálico"
+                  referrerpolicy="no-referrer"
+                  data-fallback="true"
+                />
+                <div class="img-fallback-overlay">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                  <span>Vista de estudio 3D en Viewport</span>
+                </div>
+              </div>
+              <div class="viewport-toolbar-bar">
+                <div class="meta-line">
+                  <span>Sistema Z-Up</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Malla Poligonal</span>
+                  <span class="meta-sep" aria-hidden="true">·</span>
+                  <span>Flujo No Destructivo</span>
+                </div>
+                <a href="#esquema-entorno" class="btn btn-ghost" style="min-height:36px;padding:0.35rem 0.85rem;font-size:0.82rem;">Ver áreas de trabajo</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Franja de contexto cuantitativo real -->
+          <div class="kpi-strip">
+            <div class="kpi-cell">
+              <span class="kpi-value">3 Fases</span>
+              <span class="kpi-label">Ruta progresiva: Anticipación, Construcción y Consolidación</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-value">6 Herramientas</span>
+              <span class="kpi-label">Control base en Modo Objeto y Modo Edición</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-value">19 Modificadores</span>
+              <span class="kpi-label">Catálogo oficial completo de la categoría Generate</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-value">15 Retos</span>
+              <span class="kpi-label">Evaluación final automatizada con reporte PDF A4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPRESENTACIÓN 3D INTERACTIVA DEL VIEWPORT -->
+      <section class="section reveal-section" id="viewport-interactivo">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">01. Representación interactiva del espacio 3D</span>
+            <h2>Manipula un objeto en el Viewport 3D</h2>
+            <p class="section-lead">
+              El Viewport 3D es la ventana principal de Blender donde orbitas, inspeccionas la topología y visualizas las coordenadas X (rojo), Y (verde) y Z (azul vertical). Arrastra sobre el lienzo para rotar la cámara.
+            </p>
+          </div>
+
+          <div class="hero-visual-panel">
+            <div class="viewport-canvas-stage" id="hero-3d-stage" aria-label="Lienzo interactivo 3D de Blender: arrastra para orbitar el objeto">
+              <canvas id="hero-3d-canvas"></canvas>
+            </div>
+            <div class="viewport-toolbar-bar">
+              <div class="segmented-control" role="group" aria-label="Seleccionar geometría 3D">
+                <button type="button" class="segmented-btn is-active" data-mesh="cube" aria-pressed="true">Cubo</button>
+                <button type="button" class="segmented-btn" data-mesh="octa" aria-pressed="false">Octaedro</button>
+                <button type="button" class="segmented-btn" data-mesh="torus" aria-pressed="false">Torus</button>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="Modo de sombreado">
+                <button type="button" class="segmented-btn segmented-btn--blue is-active" data-shading="solid" aria-pressed="true">Sólido</button>
+                <button type="button" class="segmented-btn segmented-btn--blue" data-shading="wireframe" aria-pressed="false">Wireframe</button>
+                <button type="button" class="segmented-btn segmented-btn--blue" data-shading="xray" aria-pressed="false">Rayos X</button>
+              </div>
+
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button type="button" class="btn btn-secondary" id="toggle-axes-btn" style="min-height:36px;padding:0.35rem 0.85rem;font-size:0.82rem;">Ejes Z-Up: Activos</button>
+                <button type="button" class="btn btn-ghost" id="reset-orbit-btn" style="min-height:36px;padding:0.35rem 0.85rem;font-size:0.82rem;">Restablecer vista</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTRODUCCIÓN A BLENDER Y SUS APLICACIONES -->
+      <section class="section reveal-section" id="aplicaciones">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">02. Introducción y aplicaciones reales</span>
+            <h2>¿Qué es Blender y dónde se aplica profesionalmente?</h2>
+            <p class="section-lead">
+              Blender es una suite de creación 3D gratuita y de código abierto mantenida por la Blender Foundation. Integra modelado poligonal, escultura, simulación física, animación, renderizado (Cycles y Eevee) y composición en un solo entorno.
+            </p>
+          </div>
+
+          <div class="grid-4">
+            <article class="surface-card surface-card--interactive">
+              <h3>Videojuegos y tiempo real</h3>
+              <p style="margin-top:0.65rem;font-size:0.92rem;">
+                Creación de props, personajes y escenarios optimizados en triángulos o quads listos para Unreal Engine, Unity y Godot.
+              </p>
+            </article>
+
+            <article class="surface-card surface-card--interactive">
+              <h3>Cine, animación y VFX</h3>
+              <p style="margin-top:0.65rem;font-size:0.92rem;">
+                Producción de largometrajes, rigging de personajes, tracking de cámara y renders fotorrealistas con trazado de rayos en Cycles.
+              </p>
+            </article>
+
+            <article class="surface-card surface-card--interactive">
+              <h3>Diseño industrial y producto</h3>
+              <p style="margin-top:0.65rem;font-size:0.92rem;">
+                Prototipado hard-surface con modificadores Bevel, Boolean y Subdivision para visualizar empaques, electrónica y mobiliario.
+              </p>
+            </article>
+
+            <article class="surface-card surface-card--interactive">
+              <h3>Arquitectura e impresión 3D</h3>
+              <p style="margin-top:0.65rem;font-size:0.92rem;">
+                Visualización arquitectónica (ArchViz) a escala métrica real y exportación de mallas sólidas estancas (<span class="mono">.STL</span>) para manufactura aditiva.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ESQUEMA VISUAL DEL ENTORNO DE TRABAJO -->
+      <section class="section reveal-section" id="esquema-entorno">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">03. Anatomía de la interfaz</span>
+            <h2>Esquema interactivo del entorno de trabajo</h2>
+            <p class="section-lead">
+              Blender organiza su pantalla en áreas no solapadas. Selecciona cualquier zona del esquema para conocer su función exacta y su atajo de teclado principal.
+            </p>
+          </div>
+
+          <div class="blender-mockup-frame">
+            <div class="blender-ui-diagram" role="region" aria-label="Esquema interactivo de áreas de Blender">
+              <button type="button" class="ui-zone ui-zone--topbar is-selected" data-zone="topbar">
+                <span>Topbar · Espacios de trabajo</span>
+                <span class="mono" style="font-size:0.72rem;color:var(--accent-orange);">Layout · Modeling · Shading</span>
+              </button>
+
+              <button type="button" class="ui-zone ui-zone--toolbar" data-zone="toolbar">
+                Toolbar (T)
+              </button>
+
+              <button type="button" class="ui-zone ui-zone--viewport" data-zone="viewport">
+                <strong style="color:var(--text-primary);font-size:0.95rem;">Viewport 3D</strong>
+                <span>Escena · Gizmo XYZ · Cámara · Sombreado</span>
+              </button>
+
+              <div class="ui-zone--right">
+                <button type="button" class="ui-zone" data-zone="outliner">
+                  <strong style="color:var(--text-primary);">Outliner</strong>
+                  <span>Colecciones y objetos</span>
+                </button>
+                <button type="button" class="ui-zone" data-zone="properties">
+                  <strong style="color:var(--text-primary);">Properties</strong>
+                  <span>Modificadores y materiales</span>
+                </button>
+              </div>
+
+              <button type="button" class="ui-zone ui-zone--timeline" data-zone="timeline">
+                <span>Timeline · Línea de tiempo y fotogramas clave</span>
+              </button>
+            </div>
+
+            <aside class="surface-card" id="zone-inspector" aria-live="polite">
+              <div class="meta-line" style="margin-bottom:0.5rem;">
+                <span id="zone-tag">Área seleccionada</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span class="mono" id="zone-shortcut">Ctrl + RePag / AvPag</span>
+              </div>
+              <h3 id="zone-title">Topbar y Espacios de Trabajo</h3>
+              <p id="zone-desc" style="margin-top:0.75rem;font-size:0.95rem;">
+                Permite alternar rápidamente entre configuraciones predefinidas como Layout, Modeling, Sculpting, UV Editing y Shading sin perder la escena abierta.
+              </p>
+              <div class="feedback-banner is-info" style="margin-top:1.15rem;">
+                <strong>Consejo de flujo:</strong>
+                <span id="zone-tip"> Cada área en Blender puede dividirse o cambiar de tipo mediante el selector situado en su esquina superior izquierda.</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- PREGUNTAS INICIALES DE CONOCIMIENTOS PREVIOS Y DESAFÍOS DE OBSERVACIÓN -->
+      <section class="section reveal-section" id="conocimientos-previos">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">04. Activación de conocimientos previos</span>
+            <h2>Preguntas iniciales y desafíos de observación</h2>
+            <p class="section-lead">
+              Pon a prueba tu intuición espacial antes de pasar al entrenamiento técnico. Cada respuesta te muestra la explicación inmediata.
+            </p>
+          </div>
+
+          <div class="activity-list" id="anticipation-questions">
+            <!-- Generado dinámicamente desde JS/anticipacion.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVIDAD PARA IDENTIFICAR ELEMENTOS DEL ENTORNO -->
+      <section class="section reveal-section" id="identificar-elementos">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">05. Actividad práctica de reconocimiento</span>
+            <h2>Identifica elementos clave del entorno de Blender</h2>
+            <p class="section-lead">
+              Lee cada definición y selecciona el elemento correspondiente del entorno 3D. Al completar los 6 ítems obtendrás tu diagnóstico de preparación.
+            </p>
+          </div>
+
+          <div class="surface-card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;">
+              <div class="meta-line">
+                <span>Progreso: <strong class="tabular" id="match-progress">0 / 6</strong></span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span>Aciertos: <strong class="tabular" id="match-score">0</strong></span>
+              </div>
+              <button type="button" class="btn btn-ghost" id="reset-match-btn">Reiniciar actividad</button>
+            </div>
+
+            <div class="grid-2" id="element-match-grid">
+              <!-- Generado dinámicamente por JS/anticipacion.js -->
+            </div>
+
+            <div id="match-summary" class="feedback-banner is-info" style="margin-top:1.25rem;display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGUIENTE FASE -->
+      <div class="container">
+        <nav class="phase-pager" aria-label="Navegación entre fases">
+          <span class="meta-line">Fase 01 completada cuando explores todas las actividades</span>
+          <a href="construccion.html" class="btn btn-primary" data-nav-page>
+            Comenzar Fase 02: Construcción →
+          </a>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer-inner">
+        <span>Blender — Domina el Entorno 3D · Plataforma educativa interactiva</span>
+        <div class="meta-line">
+          <a href="anticipacion.html" style="color:inherit;text-decoration:none;" data-nav-page>Anticipación</a>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <a href="construccion.html" style="color:inherit;text-decoration:none;" data-nav-page>Construcción</a>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <a href="consolidacion.html" style="color:inherit;text-decoration:none;" data-nav-page>Consolidación</a>
+        </div>
+      </div>
+    </footer>
+
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Volver al inicio">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
+    <script defer src="JS/main.js"></script>
+    <script defer src="JS/anticipacion.js"></script>
+  </body>
+</html>
